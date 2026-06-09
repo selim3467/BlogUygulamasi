@@ -1,0 +1,153 @@
+﻿@model BlogUygulama.Models.VMs.RegisterVm
+
+@{
+    ViewData["Title"] = "Register";
+}
+@{
+    Layout = null;  // Tamamen layout kullanma
+}
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center; /* Yatay ortalama */
+        align-items: center; /* Dikey ortalama */
+        padding: 0 15px; /* Yatayda biraz boşluk */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0; /* Varsayılan margin’i kaldır */
+    }
+
+    .register-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        max-width: 420px;
+        width: 100%;
+        /* Artık margin yok, tam ortada */
+    }
+
+        .register-card h1 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #4a148c;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a148c;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1.8px solid #ddd;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #7b42f6;
+            box-shadow: 0 0 8px rgba(123, 66, 246, 0.3);
+            outline: none;
+        }
+
+    .text-danger {
+        font-size: 0.875rem;
+    }
+
+    .btn-primary {
+        background-color: #7b42f6;
+        border-color: #7b42f6;
+        padding: 12px;
+        width: 100%;
+        font-weight: 600;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #5e32b8;
+            border-color: #5e32b8;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .file-label {
+        display: block;
+        font-weight: 600;
+        color: #4a148c;
+        margin-bottom: 8px;
+    }
+
+    input[type="file"] {
+        padding: 5px 0;
+    }
+
+    a.back-link {
+        display: block;
+        margin-top: 20px;
+        color: #fff;
+        text-align: center;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+        a.back-link:hover {
+            color: #d1c4e9;
+            text-decoration: none;
+        }
+</style>
+
+<div class="register-card shadow">
+    <h1>Üye Ol</h1>
+
+    <form asp-action="Register" method="post" enctype="multipart/form-data" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ProfileImage" class="file-label">Profil Resmi Yükle (Opsiyonel)</label>
+            <input asp-for="ProfileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+            <span asp-validation-for="ProfileImage" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-4">
+            <input type="submit" value="Kayıt Ol" class="btn btn-primary" />
+        </div>
+    </form>
+
+    <a asp-action="Index" class="back-link">Geri Dön</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

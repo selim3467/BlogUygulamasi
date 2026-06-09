@@ -1,0 +1,30 @@
+﻿@model BlogUygulama.Models.Entities.BlogPost
+
+@{
+    ViewData["Title"] = "Gönderi Detayı";
+}
+
+<h2>@Model.Title</h2>
+
+<div class="mb-3">
+    <small>
+        <strong>Yazar:</strong> @(Model.User?.UserName ?? "Belirtilmemiş") |
+        <strong>Kategori:</strong> @(Model.Category?.Name ?? "Belirtilmemiş") |
+        <strong>Tarih:</strong> @Model.CreateDate.ToString("dd.MM.yyyy")
+    </small>
+</div>
+
+
+@if (!string.IsNullOrEmpty(Model.Image))
+{
+    <img src="~/uploads/@Model.Image" alt="@Model.Title" class="img-fluid mb-3" style="max-height:300px;" />
+}
+
+<div>
+    @Html.Raw(Model.Content?.Replace("\n", "<br/>"))
+</div>
+
+<div class="mt-4">
+    <a asp-area="Admin" asp-controller="Author" asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    <a asp-area="Admin" asp-controller="Author" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+</div>

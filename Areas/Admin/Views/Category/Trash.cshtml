@@ -1,0 +1,64 @@
+﻿@model IEnumerable<BlogUygulama.Models.Entities.Category>
+
+@{
+    ViewData["Title"] = "Trash";
+}
+
+<h1>Trash</h1>
+
+<div class="d-flex justify-content-between mb-4">
+    <a class="btn btn-success" asp-action="Index">Kategorilere Dön</a>
+    <a class="btn btn-outline-danger" asp-action="Trash">Çöp Kutusu</a>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreateDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeleteDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EntityStatus)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeleteDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EntityStatus)
+            </td>
+            <td>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-success" asp-action="Restore" asp-route-id="@item.Id">Geri Al</a>
+
+                        <form asp-action="HardDelete" asp-route-id="@item.Id" method="get" onsubmit="return confirm('@item.Name adlı kategoriyi silmek istediğinize Emin misiniz?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </div>                          
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

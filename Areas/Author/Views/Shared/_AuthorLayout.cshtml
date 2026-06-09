@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Yazarlar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #EAEAEA;
+            color: #f1f1f1;
+        }
+
+        .navbar {
+            background-color: #9DB8DF;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #EAEAEA;
+            position: fixed;
+            top: 56px;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            padding-top: 1rem;
+            z-index: 1030;
+        }
+
+            .sidebar a {
+                display: block;
+                color: #ccc;
+                padding: 10px 20px;
+                font-weight: 500;
+                text-decoration: none;
+                transition: background 0.2s ease;
+            }
+
+                .sidebar a:hover,
+                .sidebar a.active {
+                    background-color: #3d4147;
+                    color: #fff;
+                }
+
+            .sidebar .nav-link.collapsed::after {
+                content: "\f078";
+                font-family: "Bootstrap-icons";
+                float: right;
+            }
+
+        .content {
+            margin-left: 250px;
+            padding: 70px 20px 30px;
+            min-height: 100vh;
+            background-color: #EAEAEA;
+        }
+
+        .collapse .nav-link {
+            padding-left: 2.5rem;
+        }
+
+        .sidebar .nav-link.text-warning {
+            font-weight: 600;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #ffc107 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-speedometer2 me-1"></i> Profilim
+            </a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand"><i class="bi bi-binoculars"></i> Geri Dön</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- İçerik -->
+    <div class="content">
+        <div class="row">
+            @{
+                if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+                if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+            }
+        </div>
+        @RenderBody()
+    </div>
+
+    @RenderSection("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

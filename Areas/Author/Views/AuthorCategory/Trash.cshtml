@@ -1,0 +1,30 @@
+﻿@model List<BlogUygulama.Models.Entities.Category>
+
+@{
+    ViewData["Title"] = "Silinmiş Kategoriler";
+}
+
+<h2>Silinmiş Kategoriler</h2>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>İsim</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Id</td>
+                <td>@cat.Name</td>
+                <td>
+                    <a asp-action="Restore" asp-route-id="@cat.Id" class="btn btn-warning btn-sm">Geri Yükle</a>
+                    <a asp-action="HardDelete" asp-route-id="@cat.Id" class="btn btn-danger btn-sm">Kalıcı Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

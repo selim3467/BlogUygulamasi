@@ -1,0 +1,47 @@
+﻿@model List<BlogUygulama.Models.Entities.BlogPost>
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Beğendiğim Gönderiler";
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (!Model.Any())
+{
+    <p>Henüz hiç gönderi beğenmediniz.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var post in Model)
+        {
+            var isLikedByCurrentUser = post.Likes.Any(l => l.UserId == int.Parse(userId));
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">@post.User?.Name</h6>
+                        <h5 class="card-title">@post.Title</h5>
+                        <p class="card-text">@post.Content</p>
+
+                        @if (!string.IsNullOrEmpty(post.Image))
+                        {
+                            <img src="~/images/Posts/@post.Image" class="img-fluid rounded mb-3" alt="Post Görseli" />
+                        }
+
+                        <form method="post" asp-controller="AuthorBlogPost" asp-action="LikePost" asp-area="Author">
+                            <input type="hidden" name="postId" value="@post.Id" />
+                            <button type="submit" class="btn btn-link p-0" style="text-decoration: none;">
+                                <i class="bi @(isLikedByCurrentUser ? "bi-heart-fill text-danger" : "bi-heart text-dark") fs-5"></i>
+                            </button>
+                            <span class="ms-1">@post.Likes.Count()</span>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">

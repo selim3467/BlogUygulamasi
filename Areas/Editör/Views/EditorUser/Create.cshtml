@@ -1,0 +1,51 @@
+﻿@model BlogUygulama.Areas.Editör.Models.DTOs.EditorUserEditDTO
+
+@{
+    ViewData["Title"] = "Kullanıcı Oluştur";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" type="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="UserName" class="form-label"></label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Roller</label>
+        <select asp-for="SelectedRoles" asp-items="@(new MultiSelectList(Model.Roles))" multiple="multiple" class="form-select">
+        </select>
+        <small class="form-text text-muted">
+            @if (User.IsInRole("Admin"))
+            {
+                <text>Birden fazla rol seçebilirsiniz.</text>
+            }
+            else
+            {
+                <text>Yalnızca "User" rolü atanacaktır.</text>
+            }
+        </small>
+        <span asp-validation-for="SelectedRoles" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Oluştur</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

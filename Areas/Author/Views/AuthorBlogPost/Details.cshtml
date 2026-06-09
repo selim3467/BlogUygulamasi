@@ -1,0 +1,32 @@
+﻿@model BlogUygulama.Areas.Author.Models.DTOs.AuthorBlogPostDTO
+@{
+    ViewData["Title"] = "Gönderi Detayları";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body">
+            <h2 class="card-title">@Model.Title</h2>
+            <<p class="text-muted">
+                <strong>Durum:</strong> @Model.Status.ToString() <br />
+                <strong>Görünürlük:</strong> @(Model.Show ? "Evet" : "Hayır") <br />
+                <strong>Kategori Id:</strong> @Model.CategoryId <br />
+                <strong>Oluşturulma Tarihi:</strong> @Model.CreatedDate.ToString("dd MMMM yyyy HH:mm") <br />
+                <strong>Oluşturan Email:</strong> @Model.UserEmail
+            </p>
+
+
+            @if (!string.IsNullOrEmpty(Model.ImageFileName))
+            {
+                <div class="mb-3">
+                    <img src="~/Images/Posts/@Model.ImageFileName" class="img-fluid rounded" style="max-width: 400px;" alt="Gönderi görseli" />
+                </div>
+            }
+
+            <hr />
+            <p style="white-space: pre-line;">@Model.Content</p>
+
+            <a href="@Url.Action("Index", "AuthorBlogPost", new { area = "Author" })" class="btn btn-outline-secondary mt-3">← Geri Dön</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@model BlogUygulama.Areas.Admin.Models.DTOs.UserCommentDetailsDTO
+
+@{
+    ViewData["Title"] = "Yorum Detayları";
+}
+
+<h1 class="mb-4">Yorum Detayları</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3 fw-semibold">Yorum ID</dt>
+            <dd class="col-sm-9">@Model.Id</dd>
+
+            <dt class="col-sm-3 fw-semibold">Yorum İçeriği</dt>
+            <dd class="col-sm-9">@Model.Comment</dd>
+
+            <dt class="col-sm-3 fw-semibold">Durum</dt>
+            <dd class="col-sm-9">@Model.Status.ToString()</dd>
+
+            <dt class="col-sm-3 fw-semibold">İlgili Blog Gönderisi</dt>
+            <dd class="col-sm-9">@(!string.IsNullOrEmpty(Model.BlogPostTitle) ? Model.BlogPostTitle : "Bilinmiyor")</dd>
+
+            <dt class="col-sm-3 fw-semibold">Yorum Yapan Kullanıcı</dt>
+            <dd class="col-sm-9">@(!string.IsNullOrEmpty(Model.UserName) ? Model.UserName : "Bilinmiyor")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Geri Dön</a>
+</div>

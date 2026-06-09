@@ -1,0 +1,33 @@
+﻿@model List<BlogUygulama.Models.Entities.UserComment>
+
+<h2>Yorumlar Listesi</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Yorum ID</th>
+            <th>Kullanıcı</th>
+            <th>Blog Başlığı</th>
+            <th>Yorum</th>
+            <th>Durum</th>
+            <th>İşlemler</th> <!-- İşlem sütunu eklendi -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var comment in Model)
+        {
+            <tr>
+                <td>@comment.Id</td>
+                <td>@(comment.User?.Name ?? "Anonim")</td>
+                <td>@(comment.BlogPost?.Title ?? "Bilinmeyen")</td>
+                <td>@comment.Comment</td>
+                <td>@comment.Status.ToString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@comment.Id" class="btn btn-info btn-sm">Detay</a>
+                    <a asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Yorumu silmek istediğinize emin misiniz?');">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

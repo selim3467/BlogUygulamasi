@@ -1,0 +1,28 @@
+﻿@model List<BlogUygulama.Models.Entities.Category>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<h2>Kategoriler</h2>
+
+<table class="table table-bordered table-hover mt-3">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>İsim</th>
+            <th>Durum</th>
+      
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Id</td>
+                <td>@cat.Name</td>
+                <td>@cat.EntityStatus.ToString()</td>  @* Enum değerini string olarak gösteriyoruz *@             
+            </tr>
+        }
+    </tbody>
+</table>

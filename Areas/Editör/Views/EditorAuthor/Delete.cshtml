@@ -1,0 +1,15 @@
+﻿@model BlogUygulama.Models.Entities.BlogPost
+
+<h2>Gönderiyi Sil</h2>
+
+<div class="alert alert-warning">
+    <h4>Silmek istediğinize emin misiniz?</h4>
+    <p><strong>Başlık:</strong> @Model.Title</p>
+    <p><strong>İçerik:</strong> @Model.Content</p>
+</div>
+
+<form asp-area="Editör" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-area="Editör" asp-action="Index" class="btn btn-secondary ms-2">İptal</a>
+</form>

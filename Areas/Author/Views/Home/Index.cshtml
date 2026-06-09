@@ -1,0 +1,67 @@
+﻿@model BlogUygulama.Models.Entities.User
+
+@{
+    ViewData["Title"] = "Profilim";
+    var postCount = ViewBag.PostCount ?? 0;
+    var likeCount = ViewBag.LikeCount ?? 0;
+    var commentCount = ViewBag.CommentCount ?? 0;
+    var followerCount = ViewBag.FollowerCount ?? 0;
+    var followingCount = ViewBag.FollowingCount ?? 0;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <img src="~/uploads/@Model.Image" class="rounded-circle" style="width:150px; height:150px;" alt="Profil Resmi" />
+                    <h3 class="mb-0">@Model.Name</h3>
+                    <p class="text-muted">@Model.Email</p>
+
+                    <hr />
+
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h5 class="fw-bold">@postCount</h5>
+                            <p class="text-muted mb-0">Gönderi</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h5 class="fw-bold">@likeCount</h5>
+                            <p class="text-muted mb-0">Beğeni</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h5 class="fw-bold">@commentCount</h5>
+                            <p class="text-muted mb-0">Yorum</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h5 class="fw-bold">@followerCount</h5>
+                            <p class="text-muted mb-0">Takipçi</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h5 class="fw-bold">@followingCount</h5>
+                            <p class="text-muted mb-0">Takip Edilen</p>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row mt-4">
+                        <div class="col-md-12 d-flex flex-wrap justify-content-center gap-3">
+                            <a asp-area="Author" asp-controller="AuthorCategory" asp-action="Index" class="btn btn-outline-dark shadow-sm px-4">
+                                <i class="bi bi-tags me-1"></i> Kategoriler
+                            </a>                            
+                            <a asp-area="Author" asp-controller="AuthorUserComment" asp-action="Index" class="btn btn-outline-dark shadow-sm px-4">
+                                <i class="bi bi-chat-dots me-1"></i> Yorumlar
+                            </a>
+                            <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="MyLikes" class="btn btn-outline-dark shadow-sm px-4">
+                                <i class="bi bi-heart-fill me-1"></i> Beğendiklerim
+                            </a> 
+                            <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Index" class="btn btn-outline-dark shadow-sm px-4">
+                                <i class="bi bi-heart-fill me-1"></i> Gönderilerim
+                            </a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

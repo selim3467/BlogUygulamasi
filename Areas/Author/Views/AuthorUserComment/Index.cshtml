@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BlogUygulama.Areas.Author.Models.DTOs.AuthorUserCommentDetailsDTO>
+
+
+@{
+    ViewData["Title"] = "Yorumlar";
+}
+
+<h2>Yorumlar</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Kullanıcı</th>
+            <th>Yorum</th>
+            <th>Blog Başlığı</th>
+            <th>Yorum Tarihi</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.UserName</td>
+                <td>@item.Comment</td>
+                <td>@item.BlogPostTitle</td>
+                <td>@item.CreateDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

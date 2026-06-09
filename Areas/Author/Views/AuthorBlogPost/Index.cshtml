@@ -1,0 +1,69 @@
+﻿@model IEnumerable<BlogUygulama.Models.Entities.BlogPost>
+
+@{
+    ViewData["Title"] = "Gönderilerim";
+}
+
+<h1>Gönderilerim</h1>
+
+<p>
+    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="HiddenPosts" class="btn btn-sm btn-warning ms-2">Taslak</a>
+    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Create" class="btn btn-sm btn-outline-success ms-2">Yeni Gönderi Oluştur</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Content)</th>
+            <th>@Html.DisplayNameFor(model => model.Image)</th>
+            <th>@Html.DisplayNameFor(model => model.Show)</th>
+            <th>Kategori</th> <!-- Değiştirildi -->
+            <th>@Html.DisplayNameFor(model => model.CreateDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@(item.Content?.Length > 50 ? item.Content.Substring(0, 50) + "..." : item.Content)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Image))
+                    {
+                        <img src="@item.Image" alt="Görsel" width="60" />
+                    }
+                    else
+                    {
+                        <span>Yok</span>
+                    }
+                </td>
+                <td>@(item.Show ? "Evet" : "Hayır")</td>
+                <td>@(item.Category != null ? item.Category.Name : "")</td><!-- Güncellendi -->
+                <td>@item.CreateDate.ToString("dd.MM.yyyy")</td>
+                <td>@item.Status.ToString()</td>
+                <td>
+                    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Delete" asp-route-id="@item.Id" asp-route-source="Index" class="btn btn-sm btn-danger" onclick="return confirm('Silmek istediğinize emin misiniz?');">Sil</a>
+
+                    @if (item.Show)
+                    {
+                        <form asp-area="Author" asp-controller="AuthorBlogPost" asp-action="HidePost" method="post" style="display:inline;">
+                            <input type="hidden" name="postId" value="@item.Id" />
+                            <button type="submit" class="btn btn-warning btn-sm">Taslağa Ekle</button>
+                        </form>
+                    }
+
+                    <form asp-area="Author" asp-controller="AuthorBlogPost" asp-action="SendToEditor" method="post" style="display:inline;">
+                        <input type="hidden" name="postId" value="@item.Id" />
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                        <button type="submit" class="btn btn-sm btn-primary">Paylaş</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

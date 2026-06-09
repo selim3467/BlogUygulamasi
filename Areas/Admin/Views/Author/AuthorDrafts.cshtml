@@ -1,0 +1,44 @@
+﻿@model BlogUygulama.Areas.Editör.Models.DTOs.AuthorDraftsVM
+
+<h2>Onay Bekleyen Gönderiler</h2>
+
+<p>Toplam Gönderi Sayısı: @Model.DraftCount</p>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Başlık</th>
+                <th>İçerik</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var draft in Model.Drafts)
+            {
+                <tr>
+                    <td>@draft.Title</td>
+                    <td>@(draft.Content?.Length > 100 ? draft.Content.Substring(0, 100) + "..." : draft.Content)</td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="Author" asp-action="Edit" asp-route-id="@draft.Id" class="btn btn-primary btn-sm">Düzenle</a>
+
+                        <form asp-area="Admin" asp-controller="Author" asp-action="RemoveFromDraft" method="post" class="d-inline" onsubmit="return confirm('Gönderi yayına alınacak, emin misiniz?');">
+                            <input type="hidden" name="postId" value="@draft.Id" />
+                            <button type="submit" class="btn btn-success btn-sm">Yayına Al</button>
+                        </form>
+
+                        <form asp-area="Admin" asp-controller="Author" asp-action="DeleteConfirmed" method="post" class="d-inline" onsubmit="return confirm('Gönderiyi silmek istediğinize emin misiniz?');">
+                            <input type="hidden" name="id" value="@draft.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

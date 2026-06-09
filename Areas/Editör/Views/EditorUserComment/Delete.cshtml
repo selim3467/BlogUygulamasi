@@ -1,0 +1,16 @@
+﻿@model BlogUygulama.Areas.Admin.Models.DTOs.UserCommentDetailsDTO
+
+<h1>Yorumu Sil</h1>
+
+<p>Yorumu silmek istediğinize emin misiniz?</p>
+
+<div>
+    <strong>Yorum:</strong> @Model.Comment <br />
+    <strong>Kullanıcı:</strong> @Model.UserName <br />
+    <strong>Blog Başlığı:</strong> @Model.BlogPostTitle
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

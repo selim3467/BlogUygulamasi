@@ -1,0 +1,27 @@
+﻿@model BlogUygulama.Areas.Author.Models.DTOs.AuthorUserCommentDetailsDTO
+
+<h2>Yorum Detayları</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Kullanıcı</dt>
+        <dd class="col-sm-10">@Model.UserName</dd>
+
+        <dt class="col-sm-2">Blog Başlığı</dt>
+        <dd class="col-sm-10">@Model.BlogPostTitle</dd>
+
+        <dt class="col-sm-2">Yorum</dt>
+        <dd class="col-sm-10">@Model.Comment</dd>
+
+        <dt class="col-sm-2">Yorum Tarihi</dt>
+        <dd class="col-sm-10">@Model.CreateDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+        <dt class="col-sm-2">Durum</dt>
+        <dd class="col-sm-10">@Model.Status.ToString()</dd>
+    </dl>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</p>

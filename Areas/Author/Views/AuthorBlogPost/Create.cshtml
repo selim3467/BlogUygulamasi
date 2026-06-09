@@ -1,0 +1,129 @@
+﻿@model BlogUygulama.Areas.Author.Models.DTOs.AuthorBlogPostDTO
+
+@{
+    ViewData["Title"] = "Yeni Gönderi Oluştur";
+}
+
+<style>
+    .custom-form-container {
+        background-color: #fdfdfd;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+        .custom-form-container h2 {
+            color: #343a40;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+    .form-label {
+        font-weight: 500;
+        color: #343a40;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #ced4da;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        transition: 0.3s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+        }
+
+        .form-control[type="file"] {
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+
+    .btn-primary {
+        background-color: #6c63ff;
+        border: none;
+        font-weight: 500;
+    }
+
+        .btn-primary:hover {
+            background-color: #574fd6;
+        }
+
+    .btn-secondary {
+        background-color: #adb5bd;
+        border: none;
+        font-weight: 500;
+    }
+
+        .btn-secondary:hover {
+            background-color: #868e96;
+        }
+
+    .text-danger {
+        font-size: 0.875rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 custom-form-container">
+            <h2>Yeni Gönderi Oluştur</h2>
+
+            @* Ekstra: tüm validasyon hatalarını detaylı listele *@
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <strong>Formda hatalar var:</strong>
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-action="Create" method="post" asp-area="Author" asp-controller="AuthorBlogPost" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label"></label>
+                    <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Image" class="form-label"></label>
+                    <input asp-for="Image" type="file" class="form-control" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                        <option value="">Kategori Seçiniz</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-primary">📤 Gönderiyi Oluştur</button>
+                    <a asp-area="Author" asp-controller="AuthorBlogPost" asp-action="Index" class="btn btn-secondary">❌ İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

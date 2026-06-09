@@ -1,0 +1,66 @@
+﻿@model IEnumerable<BlogUygulama.Models.Entities.Category>
+
+@{
+    ViewData["Title"] = "Kategori Listesi";
+}
+
+<h1>Kategori Sayfası</h1>
+
+<div class="d-flex justify-content-between mb-4">
+    <a class="btn btn-success" asp-action="Create">Yeni Kategori Oluştur</a>
+    <a class="btn btn-outline-danger" asp-action="Trash">Çöp Kutusu</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Id)</th>
+            <th>@Html.DisplayNameFor(model => model.First().CreateDate)</th>
+            <th>@Html.DisplayNameFor(model => model.First().DeleteDate)</th>
+            <th>@Html.DisplayNameFor(model => model.First().EntityStatus)</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(_ => item.Name)</td>
+                <td>@Html.DisplayFor(_ => item.Id)</td>
+                <td>@item.CreateDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@(item.DeleteDate.HasValue ? item.DeleteDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")</td>
+                <td>
+                    @switch (item.EntityStatus)
+                    {
+                        case BlogUygulama.Models.Enums.Status.Active:
+                            <span class="badge bg-success">Aktif</span>
+                            ;
+                            break;
+                        case BlogUygulama.Models.Enums.Status.Passive:
+                            <span class="badge bg-secondary">Pasif</span>
+                            ;
+                            break;
+                        case BlogUygulama.Models.Enums.Status.Deleted:
+                            <span class="badge bg-danger">Silindi</span>
+                            ;
+                            break;
+                        default:
+                            <span class="badge bg-dark">Bilinmiyor</span>
+                            ;
+                            break;
+                    }
+                </td>
+                <td>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a>
+
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="get" onsubmit="return confirm('@item.Name adlı kategoriyi silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

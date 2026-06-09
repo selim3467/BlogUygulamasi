@@ -1,0 +1,40 @@
+﻿@model BlogUygulama.Models.Entities.BlogPost
+
+<h2>Gönderi Detayları</h2>
+
+<div>
+    <h4>@Model.Title</h4>
+    <p><strong>İçerik:</strong> @Model.Content</p>
+    <p>
+        <strong>Resim:</strong>
+        @if (!string.IsNullOrEmpty(Model.Image))
+        {
+            <img src="@Model.Image" alt="Gönderi Resmi" width="150" />
+        }
+        else
+        {
+            <span>Yok</span>
+        }
+    </p>
+    <p><strong>Gösterimde mi?:</strong> @(Model.Show ? "Evet" : "Hayır")</p>
+    <p><strong>Kategori ID:</strong> @Model.CategoryId</p>
+    <p><strong>Yazar E-posta:</strong> @(Model.User?.Email ?? "Bilgi yok")</p>
+    <p><strong>Oluşturulma Tarihi:</strong> @Model.CreateDate.ToString("dd.MM.yyyy")</p>
+    <p>
+        <strong>Durum:</strong>
+        @{
+            // Enum PostStatus olduğu için switch ile durumu yazdırabiliriz
+            string durum = Model.Status switch
+            {
+                BlogUygulama.Models.Enums.PostStatus.Draft => "Taslak",
+                BlogUygulama.Models.Enums.PostStatus.Pending => "Onay Bekliyor",
+                BlogUygulama.Models.Enums.PostStatus.Published => "Yayınlandı",
+                BlogUygulama.Models.Enums.PostStatus.Rejected => "Reddedildi",
+                _ => "Bilinmiyor"
+            };
+        }
+        @durum
+    </p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>
